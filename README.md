@@ -16,13 +16,13 @@ A Terraform module for managing [Amazon CloudWatch Logs](https://docs.aws.amazon
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -34,7 +34,7 @@ Create a log group with the default 180 day retention:
 
 ```hcl
 module "cw_logs" {
-  source = "git::https://github.com/virsas/terraform-aws-cw-logs.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-cw-logs.git?ref=v2.0"
 
   name = "/vss/application/api"
 }
@@ -46,7 +46,7 @@ Create an encrypted log group with a shorter retention and pre-created log strea
 
 ```hcl
 module "cw_logs_encrypted" {
-  source = "git::https://github.com/virsas/terraform-aws-cw-logs.git?ref=v1.1"
+  source = "git::https://github.com/virsas/terraform-aws-cw-logs.git?ref=v2.0"
 
   name      = "/vss/application/worker"
   retention = 30
